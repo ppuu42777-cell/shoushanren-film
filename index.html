@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《守山人的第二双眼睛》— 首届“飞兔兔杯”多彩青春AI短剧 · 未来畅想单元</title>
+  <style>
+    :root {
+      --bg: #0b1322;
+      --bg-card: #121e33;
+      --bg-soft: #172742;
+      --border: rgba(120, 185, 224, 0.22);
+      --text: #eef5fc;
+      --muted: #a6bdd6;
+      --cyan: #58e0f8;
+      --amber: #f8be56;
+      --green: #62ee9a;
+      --coral: #ff7a6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 75% 8%, #1a3052 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.72;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(18, 34, 58, 0.85); color: var(--cyan);
+    }
+    .badge.amber { color: var(--amber); border-color: rgba(248, 190, 86, 0.35); }
+    .badge.green { color: var(--green); border-color: rgba(98, 238, 154, 0.35); }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
+      background: linear-gradient(145deg, rgba(20, 35, 60, 0.92), rgba(11, 20, 36, 0.95));
+      border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    h1 {
+      margin: 0 0 8px; font-size: clamp(28px, 4vw, 44px); letter-spacing: 0.03em;
+      font-family: "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    }
+    .tagline { font-size: 17px; color: var(--amber); margin: 0 0 16px; font-weight: 500; }
+    .lead { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+    .media-frame {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: #060b14; aspect-ratio: 16 / 9;
+    }
+    .media-frame img, .media-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .video-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    section { margin-top: 40px; }
+    h2 {
+      font-size: 22px; margin: 0 0 16px; padding-left: 12px;
+      border-left: 4px solid var(--cyan); letter-spacing: 0.02em;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 820px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--text); }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .still-card { padding: 0; overflow: hidden; }
+    .still-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+    .still-caption { padding: 12px 14px; font-size: 13px; color: var(--muted); }
+    .still-caption strong { color: var(--text); display: block; margin-bottom: 3px; }
+    .ep-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .ep-list { grid-template-columns: 1fr; } }
+    .ep-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+    }
+    .ep-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .ep-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .ep-title { font-weight: 700; font-size: 15px; color: var(--text); }
+    .ep-tc { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--cyan); }
+    .ep-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--cyan); font-weight: 600; width: 28%; }
+    td { color: var(--text); }
+    .disclosure {
+      background: linear-gradient(135deg, rgba(16, 40, 62, 0.9), rgba(28, 36, 54, 0.9));
+      border: 1px solid rgba(248, 190, 86, 0.4); border-radius: 14px; padding: 20px 22px;
+    }
+    .disclosure ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .disclosure li { margin-bottom: 6px; }
+    .disclosure strong { color: var(--text); }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">首届“飞兔兔杯”多彩青春AI短剧创作扶持计划</span>
+      <span class="badge amber">未来畅想单元 · 高校学生组</span>
+      <span class="badge green">全10集 · 20分00秒 · 16:9 简体中文字幕</span>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>《守山人的第二双眼睛》</h1>
+        <p class="tagline">当语义地形风险感知遇见三十年守山脚步</p>
+        <p class="lead">
+          哈尔滨寒夜，高校研究生林小岚带着自主研发的四足巡护机器人“踏雪”回到家乡东北林场。
+          从暗冰打滑的教训起步，她把老护林员周师傅三十年的脚底识雪经验编入语义地形风险模型，
+          教会机器人学会“慢下来”。在暴雪夜救援与春季融雪防汛中，科技没有取代守山人，
+          而成为他们值得信赖的第二双眼睛，也照亮了青年返乡建设家乡的青春之路。
+        </p>
+        <div class="badge-row" style="margin-bottom:0;">
+          <span class="badge">1280×720 H.264 / 24fps</span>
+          <span class="badge">AAC 立体声原创五声配乐</span>
+          <span class="badge amber">无商业广告植入</span>
+        </div>
+      </div>
+      <div>
+        <div class="media-frame">
+          <video id="filmPlayer" controls preload="metadata" poster="poster.png">
+            <source src="%E5%AE%88%E5%B1%B1%E4%BA%BA%E7%9A%84%E7%AC%AC%E4%BA%8C%E5%8F%8C%E7%9C%BC%E7%9D%9B.mp4" type="video/mp4" />
+            您的浏览器不支持本地 MP4 播放，请直接打开同目录视频文件《守山人的第二双眼睛.mp4》。
+          </video>
+        </div>
+        <div class="video-note">本地直链播放同目录 MP4（未做 Base64 内嵌）；点击下方任意剧集卡片可直接跳转至对应时间点。</div>
+      </div>
+    </header>
+
+    <section>
+      <h2>核心角色设定（全部原创虚构）</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>林小岚（小岚）</h3>
+          <p>哈尔滨高校机器人方向研究生，研发四足语义地形风险感知系统。放弃留在舒适的纯仿真展演项目，带着“踏雪”回到家乡东北林场，在风雪与泥泞中迭代真正护人的技术。</p>
+        </div>
+        <div class="card">
+          <h3>四足机器人“踏雪”</h3>
+          <p>具备耐低温动力仓、自适应步态与语义地形风险感知能力。从最初误判暗冰打滑，到学会主动降速、放低重心、规避悬空脆雪桥、雨夜预警涵洞堵木，成为守山人的可靠伙伴。</p>
+        </div>
+        <div class="card">
+          <h3>老护林员周师傅</h3>
+          <p>坚守北岭护林站三十年的老林工，起初质疑机器不识真雪暗冰，却毫无保留地分享一生观山读雪的经验，与年轻一代共同探索科技守林的新路径。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>成片视觉海报与实拍抽帧</h2>
+      <div class="card still-card" style="margin-bottom:18px;">
+        <img src="poster.png" alt="《守山人的第二双眼睛》主视觉海报" />
+        <div class="still-caption"><strong>主视觉海报（poster.png · 1280×720）</strong>金色晨光中的东北林海，老护林员周师傅、林小岚与四足机器人“踏雪”并肩同行。</div>
+      </div>
+      <div class="grid-3">
+        <div class="card still-card">
+          <img src="sample1.png" alt="第三集抽帧：黑水沟暗冰教训" />
+          <div class="still-caption"><strong>样图一 · 第三集《暗冰的教训》</strong>浮雪掩盖的冻河暗冰让机械足打滑失稳，算法直面真实山林第一课。</div>
+        </div>
+        <div class="card still-card">
+          <img src="sample2.png" alt="第五集抽帧：老鹰岭学会慢下来" />
+          <div class="still-caption"><strong>样图二 · 第五集《学会慢下来》</strong>语义风险预警亮起琥珀黄灯，“踏雪”主动降速压低重心绕行暗冰带。</div>
+        </div>
+        <div class="card still-card">
+          <img src="sample3.png" alt="第七集抽帧：暴雪深谷救援" />
+          <div class="still-caption"><strong>样图三 · 第七集《雾中亮灯》</strong>绕开脆雪桥后，“踏雪”送达应急保温包并点亮回程引导光廊。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>全十集连续剧集导览（点击跳转播放）</h2>
+      <div class="ep-list">
+        <div class="ep-item" onclick="seekTo(15)"><div class="ep-top"><span class="ep-title">第一集 · 冰城灯火</span><span class="ep-tc">00:15 – 02:11</span></div><p class="ep-sub">哈尔滨零下二十六度实验室，小岚完成语义地形风险模型，决定带“踏雪”奔赴北岭护林站。</p></div>
+        <div class="ep-item" onclick="seekTo(131)"><div class="ep-top"><span class="ep-title">第二集 · 进山第一雪</span><span class="ep-tc">02:11 – 04:07</span></div><p class="ep-sub">初抵雪林护林站，老护林员周师傅半信半疑，约好在黑水沟巡山途中当考官。</p></div>
+        <div class="ep-item" onclick="seekTo(247)"><div class="ep-top"><span class="ep-title">第三集 · 暗冰的教训</span><span class="ep-tc">04:07 – 06:03</span></div><p class="ep-sub">浮雪下藏着镜面暗冰，“踏雪”误判平坦度打滑受挫，周师傅一语点破山林暗冰规律。</p></div>
+        <div class="ep-item" onclick="seekTo(363)"><div class="ep-top"><span class="ep-title">第四集 · 教机器读山</span><span class="ep-tc">06:03 – 07:59</span></div><p class="ep-sub">木屋炉火夜谈，小岚把周师傅三十年观雪识冰的诀窍写进语义风险标签与降速步态策略。</p></div>
+        <div class="ep-item" onclick="seekTo(479)"><div class="ep-top"><span class="ep-title">第五集 · 学会慢下来</span><span class="ep-tc">07:59 – 09:55</span></div><p class="ep-sub">重返老鹰岭冰坡，“踏雪”提前预警暗冰、主动降速绕行，并投射安全步迹光带赢得信任。</p></div>
+        <div class="ep-item" onclick="seekTo(595)"><div class="ep-top"><span class="ep-title">第六集 · 暴雪中的求救</span><span class="ep-tc">09:55 – 11:51</span></div><p class="ep-sub">白毛风突袭黄昏，对讲机传来迷路徒步者阿凯求救，“踏雪”顶风雪担任先导探路眼。</p></div>
+        <div class="ep-item" onclick="seekTo(711)"><div class="ep-top"><span class="ep-title">第七集 · 雾中亮灯</span><span class="ep-tc">11:51 – 13:47</span></div><p class="ep-sub">及时识别悬空脆雪桥改道岩梁，找到倒木下受困的阿凯并投射稳定暖光护送全员脱险。</p></div>
+        <div class="ep-item" onclick="seekTo(827)"><div class="ep-top"><span class="ep-title">第八集 · 融雪的考题</span><span class="ep-tc">13:47 – 15:43</span></div><p class="ep-sub">开春桃花水融雪成泥，小岚采集冻融土样升级春季语义库，应对松软湿泥与岸坡裂隙。</p></div>
+        <div class="ep-item" onclick="seekTo(943)"><div class="ep-top"><span class="ep-title">第九集 · 守夜春汛</span><span class="ep-tc">15:43 – 17:39</span></div><p class="ep-sub">雨夜涨水，“踏雪”先巡危险土堤，提前二十分钟预警涵洞倒木淤堵与岸裂，守住林路。</p></div>
+        <div class="ep-item" onclick="seekTo(1059)"><div class="ep-top"><span class="ep-title">第十集 · 晨光照林海</span><span class="ep-tc">17:39 – 19:35</span></div><p class="ep-sub">春日日出洒满东北林海，小岚留任智慧巡护科研岗，青春与科技并肩守护故乡青山。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>成片技术规格与合规参数</h2>
+      <div class="card">
+        <table>
+          <tr><th>片名 / 组别 / 单元</th><td>《守山人的第二双眼睛》 · 高校学生组 · 未来畅想单元</td></tr>
+          <tr><th>结构与总时长</th><td>片头 15 秒 + 全 10 集（单集 1 分 56 秒，均 ≥ 1 分钟）+ 片尾声明 25 秒 = 20 分 00 秒（1200 秒）</td></tr>
+          <tr><th>画面规格</th><td>1280×720（横屏 16:9），H.264（yuv420p），12fps 独立帧渲染 / 24fps 封装输出</td></tr>
+          <tr><th>音频规格</th><td>AAC 立体声（44.1kHz，160kbps），Python 五声音阶算法合成原创配乐与环境音</td></tr>
+          <tr><th>字幕与片头规范</th><td>全片烧录简体中文字幕（Noto Sans CJK SC，共 150 句）；片头完整标注活动参与标识与主题单元名称</td></tr>
+          <tr><th>广告与版权素材</th><td>无商业广告植入，无真实人物肖像，无第三方版权图库、影视片段或商用音频素材</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>AI 工具使用与平台额度诚实披露</h2>
+      <div class="disclosure">
+        <strong>本作品坚持真实透明创作披露原则：</strong>
+        <ul>
+          <li><strong>AI 辅助剧本策划：</strong>十集连续叙事框架由创作者设定，并结合大语言模型 AI 辅助完成分场对白起草与时间轴校对，与成片烧录字幕 100% 一致。</li>
+          <li><strong>本地程序化视觉与配乐：</strong>全部画面由本地 Python + Pillow + NumPy 分层视差插画程序渲染，配乐由 Python + NumPy + SciPy 五声音阶算法离线合成，全程无外部网络调用、无第三方版权素材。</li>
+          <li><strong>未使用飞兔兔平台免费额度：</strong>本作品<strong>未申领亦未使用</strong>飞兔兔平台免费算力/Token 额度；按赛事相关说明，未消耗平台免费额度的原创作品版权归创作者所有（具体协议以 <code>ss.feitoto.com</code> 实际提交时条款为准）。</li>
+          <li><strong>待参赛者本人完成事项：</strong>个人真实报名信息、高校学生身份证明、按官网细则如实准备的创作过程凭证截图及 <code>ss.feitoto.com</code> 正式上传提交，均详见同目录 <code>投稿清单.md</code>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      《守山人的第二双眼睛》参赛作品本地展示页 · 零外部依赖单文件 HTML · 首届“飞兔兔杯”多彩青春AI短剧创作扶持计划（未来畅想单元）
+    </footer>
+  </div>
+
+  <script>
+    function seekTo(seconds) {
+      var v = document.getElementById('filmPlayer');
+      if (!v) return;
+      try {
+        v.currentTime = seconds;
+        v.play().catch(function() {});
+        v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
